@@ -1,0 +1,12 @@
+{
+  "id": "daily-brief",
+  "name": "Daily Brief",
+  "version": "0.1.0",
+  "description": "Generates a structured daily overview from calendar, memory, and priorities.",
+  "capabilities": [
+    "workflow.prepare_day",
+    "schedule.summary",
+    "memory.digest"
+  ],
+  "entrypoint": "plugins.daily_brief:run"
+}

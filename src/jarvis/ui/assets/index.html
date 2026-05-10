@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jarvis OS</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-left"></div>
+    <div class="orb orb-right"></div>
+    <main class="shell">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">AI Operating System</p>
+          <h1>Jarvis Control Center</h1>
+          <p class="lede">
+            Realtime voice orchestration, persistent memory, live agent routing, and desktop-ready automation in one assistant core.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="wakeButton" class="secondary">Wake Jarvis</button>
+          <button id="voiceStartButton" class="primary">Start Voice</button>
+          <button id="voiceStopButton" class="secondary">Stop Voice</button>
+          <button id="voiceInterruptButton" class="secondary">Interrupt</button>
+          <button id="refreshButton" class="secondary">Refresh State</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel console-panel">
+          <div class="panel-head">
+            <h2>Conversation Console</h2>
+            <span class="chip" id="providerChip">provider: mock</span>
+          </div>
+          <div id="transcript" class="transcript"></div>
+          <form id="chatForm" class="composer">
+            <textarea id="chatInput" placeholder="Try: Hello Jarvis, prepare my day"></textarea>
+            <label class="toggle">
+              <input type="checkbox" id="executeToggle" />
+              <span>Enable automation execution</span>
+            </label>
+            <button class="primary" type="submit">Send</button>
+          </form>
+        </article>
+
+        <article class="panel voice-panel">
+          <div class="panel-head">
+            <h2>Voice Runtime</h2>
+            <span class="chip" id="voiceChip">idle</span>
+          </div>
+          <div id="voiceStateCards" class="state-cards"></div>
+        </article>
+
+        <article class="panel metrics-panel">
+          <div class="panel-head">
+            <h2>System State</h2>
+            <span class="chip" id="envChip">env</span>
+          </div>
+          <div id="stateCards" class="state-cards"></div>
+        </article>
+
+        <article class="panel stream-panel">
+          <div class="panel-head">
+            <h2>Live Event Stream</h2>
+            <span class="chip">websocket</span>
+          </div>
+          <div id="eventStream" class="event-stream"></div>
+        </article>
+
+        <article class="panel memory-panel">
+          <div class="panel-head">
+            <h2>Memory Timeline</h2>
+            <span class="chip">persistent</span>
+          </div>
+          <div id="memoryTimeline" class="memory-timeline"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

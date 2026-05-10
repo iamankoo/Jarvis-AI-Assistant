@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-os"
+version = "0.1.0"
+description = "Production-grade modular AI assistant platform inspired by JARVIS."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "pydantic>=2.10,<3.0",
+  "python-dotenv>=1.0.1,<2.0",
+  "uvicorn>=0.34,<1.0",
+  "rapidfuzz>=3.0.0",
+]
+
+[project.optional-dependencies]
+voice = [
+  "deepgram-sdk>=3.8.0",
+  "edge-tts>=6.1.18",
+  "faster-whisper>=1.0.3",
+  "numpy>=2.0.0",
+  "onnxruntime>=1.15.0",
+  "piper-tts>=1.2.0",
+  "gTTS>=2.3.0",
+  "httpx>=0.24.0",
+  "pydub>=0.25.0",
+  "pyaudio>=0.2.14",
+  "pyttsx3>=2.98",
+  "pvporcupine>=3.0.3",
+  "scipy>=1.14.0",
+  "sounddevice>=0.5.1",
+  "SpeechRecognition>=3.10.4",
+  "webrtcvad>=2.0.10",
+]
+automation = [
+  "playwright>=1.52.0",
+  "pyautogui>=0.9.54",
+  "psutil>=5.9.0",
+  "pycaw>=20230407",
+  "comtypes>=1.2.0",
+]
+memory = [
+  "chromadb>=0.5.23",
+  "qdrant-client>=1.13.2",
+  "sentence-transformers>=3.0.0",
+]
+vision = [
+  "opencv-python>=4.11.0.86",
+  "pillow>=11.1.0",
+  "pytesseract>=0.3.13",
+]
+test = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+jarvis = "jarvis.__main__:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
